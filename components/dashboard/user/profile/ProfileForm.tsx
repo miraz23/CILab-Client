@@ -22,23 +22,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
-import {
     updateUserProfile,
     type UpdateProfilePayload,
     type UserProfile,
     ProfileApiError,
 } from "@/lib/api/users/profile";
-import { ACADEMIC_ROLES, type AcademicRole } from "@/lib/types/auth/register";
+import { type AcademicRole } from "@/lib/types/auth/register";
 import { toast } from "react-toastify";
 import { updateStoredUser } from "@/lib/auth/session";
 import { submitMemberRequest } from "@/lib/api/member-requests";
+import ShareProfile from "./ShareProfile";
+import AvatarEditor from "./AvatarEditor";
 
 interface ProfileFormProps {
     initialData: UserProfile;
@@ -130,6 +124,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
     const [showPassword, setShowPassword] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
     const [memberRequest, setMemberRequest] = useState(initialData.memberRequest);
+    const [avatarUrl, setAvatarUrl] = useState(initialData.avatarUrl ?? null);
     const [isRequestingMembership, setIsRequestingMembership] = useState(false);
 
     const initials = useMemo(() => {
@@ -167,7 +162,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
 
             if (!data.scholarId?.trim()) newErrors.scholarId = "Enter your Scholar ID.";
             if (!data.institution?.trim()) newErrors.institution = "Enter your institution.";
-            if (!data.role) newErrors.role = "Choose your academic role.";
+            if (!data.role) newErrors.role = "Academic role is required.";
 
             return newErrors;
         },
@@ -178,15 +173,6 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
         (field: keyof UpdateProfilePayload) => (event: ChangeEvent<HTMLInputElement>) => {
             const { value } = event.target;
             setFormData((prev) => ({ ...prev, [field]: value }));
-            setErrors((prev) => ({ ...prev, [field]: undefined }));
-            setIsDirty(true);
-        },
-        []
-    );
-
-    const handleSelectChange = useCallback(
-        (field: keyof UpdateProfilePayload) => (value: string | null) => {
-            setFormData((prev) => ({ ...prev, [field]: value || "" }));
             setErrors((prev) => ({ ...prev, [field]: undefined }));
             setIsDirty(true);
         },
@@ -272,9 +258,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
                 ================================================== */}
                 <Card className="overflow-hidden rounded-lg border border-[#D8D5C9] bg-[#F4F3EE]">
                     <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-6">
-                        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-[#716F49]/10 text-2xl font-semibold tracking-wide text-[#716F49] ring-1 ring-[#D8D5C9]">
-                            {initials || <User className="h-9 w-9 text-[#969386]" />}
-                        </div>
+                        <AvatarEditor initials={initials} avatarUrl={avatarUrl} onChange={setAvatarUrl} />
 
                         <div className="min-w-0">
                             <p className="truncate text-lg font-semibold text-[#25251F]">
@@ -301,6 +285,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
                                     </Button>
                                 )}
                             </div>
+                            <ShareProfile />
                         </div>
                     </CardContent>
                 </Card>
@@ -410,30 +395,18 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
                             Academic role
                         </FieldLabel>
                         <div className="relative mt-2">
-                            <GraduationCap className={`${iconClass} z-10`} />
-                            <Select value={formData.role || ""} onValueChange={handleSelectChange("role")}>
-                                <SelectTrigger
-                                    id="role"
-                                    className={`${fieldWithIcon} justify-between [&>span]:truncate`}
-                                    aria-invalid={Boolean(errors.role)}
-                                    aria-describedby={errors.role ? "role-error" : undefined}
-                                >
-                                    <SelectValue placeholder="Select your role" />
-                                </SelectTrigger>
-                                <SelectContent className="max-h-72 border-[#D8D5C9] bg-[#F4F3EE]">
-                                    <SelectGroup>
-                                        {ACADEMIC_ROLES.map((role) => (
-                                            <SelectItem
-                                                key={role}
-                                                value={role}
-                                                className="text-[#2D2D27] focus:bg-[#716F49] focus:text-white"
-                                            >
-                                                {role}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
+                            <GraduationCap className={iconClass} />
+                            <Input
+                                id="role"
+                                type="text"
+                                autoComplete="organization-title"
+                                placeholder="e.g. Undergraduate Student"
+                                value={formData.role ?? ""}
+                                onChange={handleTextChange("role")}
+                                className={fieldWithIcon}
+                                aria-invalid={Boolean(errors.role)}
+                                aria-describedby={errors.role ? "role-error" : undefined}
+                            />
                         </div>
                         <FieldError id="role-error" message={errors.role} />
                     </div>

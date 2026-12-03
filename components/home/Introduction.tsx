@@ -27,49 +27,49 @@ const FEATURES: {
     href: string;
     cta: string;
 }[] = [
-    {
-        icon: LibraryBig,
-        title: "Research Archive",
-        text: "Peer-reviewed papers across machine learning, vision, NLP, cybersecurity and blockchain - searchable by keyword, author or topic.",
-        href: "/research/papers",
-        cta: "Browse papers",
-    },
-    {
-        icon: Presentation,
-        title: "Presentation Library",
-        text: "Conference talks, seminars, workshops and posters, with slides and recordings attached wherever speakers shared them.",
-        href: "/research/presentations",
-        cta: "View presentations",
-    },
-    {
-        icon: LockKeyhole,
-        title: "Controlled Paper Access",
-        text: "Restricted papers keep their abstract public. Request the full text and authors can grant a private, expiring share link.",
-        href: "/auth/register",
-        cta: "Create an account",
-    },
-    {
-        icon: UploadCloud,
-        title: "Contributor Dashboard",
-        text: "Upload your papers and talks, manage your profile and track access requests. Every submission is reviewed before it goes live.",
-        href: "/auth/login",
-        cta: "Open dashboard",
-    },
-    {
-        icon: CalendarDays,
-        title: "Weekly Schedule",
-        text: "See when the lab meets - day, time, mode and place - so you can plan to join in person or online.",
-        href: "/schedule",
-        cta: "See the schedule",
-    },
-    {
-        icon: Megaphone,
-        title: "News & Announcements",
-        text: "Open seminars, publications and lab updates in one place, so the community never misses what is happening.",
-        href: "/news",
-        cta: "Read the news",
-    },
-];
+        {
+            icon: LibraryBig,
+            title: "Research Archive",
+            text: "Peer-reviewed papers across machine learning, vision, NLP, cybersecurity and blockchain - searchable by keyword, author or topic.",
+            href: "/research/papers",
+            cta: "Browse papers",
+        },
+        {
+            icon: Presentation,
+            title: "Presentation Library",
+            text: "Conference talks, seminars, workshops and posters, with slides and recordings attached wherever speakers shared them.",
+            href: "/research/presentations",
+            cta: "View presentations",
+        },
+        {
+            icon: LockKeyhole,
+            title: "Request Any Paper",
+            text: "Can't open a paper on IEEE, Springer or another publisher? Send its link to the lab's members. A member with access downloads it and shares the file with you.",
+            href: "/auth/register",
+            cta: "Create an account",
+        },
+        {
+            icon: UploadCloud,
+            title: "Contributor Dashboard",
+            text: "Upload your papers and talks, manage your profile and track access requests. Every submission is reviewed before it goes live.",
+            href: "/auth/login",
+            cta: "Open dashboard",
+        },
+        {
+            icon: CalendarDays,
+            title: "Weekly Schedule",
+            text: "See when the lab meets - day, time, mode and place - so you can plan to join in person or online.",
+            href: "/schedule",
+            cta: "See the schedule",
+        },
+        {
+            icon: Megaphone,
+            title: "News & Announcements",
+            text: "Open seminars, publications and lab updates in one place, so the community never misses what is happening.",
+            href: "/news",
+            cta: "Read the news",
+        },
+    ];
 
 // Palette-only gradients stand in for the images of the original layout.
 const GRADIENTS = [
@@ -83,7 +83,7 @@ const GRADIENTS = [
 
 const STEPS = [
     { n: "01", title: "Explore", text: "Search the archive freely - no account needed." },
-    { n: "02", title: "Connect", text: "Register to request restricted papers and reach authors." },
+    { n: "02", title: "Connect", text: "Register, then send a paper's link to members who can access it." },
     { n: "03", title: "Contribute", text: "Upload your own work and share it with the community." },
 ];
 
@@ -149,19 +149,19 @@ export default function Introduction() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
                     {/* Left column - sticky intro + step selector */}
-                    <motion.div {...reveal()} className="lg:sticky lg:top-32 lg:self-start">
+                    <motion.div {...reveal()} className="lg:sticky lg:top-32 lg:self-start text-center lg:text-left">
                         <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
                             One home for the lab&apos;s{" "}
                             <span className="text-[#716f49]">research, people and ideas</span>
                         </h2>
-                        <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-500 lg:text-lg">
+                        <p className="mt-5 max-w-xl mx-auto text-base leading-relaxed text-neutral-500 lg:text-lg">
                             The Computational Intelligence Lab brings its publications, weekly talks and
                             community together on a single platform - openly browsable for visitors,
                             and a full workspace for the researchers who build it.
                         </p>
 
                         {/* step buttons */}
-                        <div className="mt-8 hidden flex-wrap gap-3 md:flex">
+                        <div className="mt-8 hidden flex-wrap gap-3 lg:flex">
                             {FEATURES.map((feature, index) => (
                                 <motion.button
                                     key={feature.title}
@@ -173,11 +173,10 @@ export default function Introduction() {
                                     whileHover={{ scale: 1.05 }}
                                     animate={{ scale: index === activeStep ? 1.1 : 1 }}
                                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                    className={`cursor-pointer rounded-lg px-6 py-2.5 text-lg font-medium transition-colors duration-300 ${
-                                        index === activeStep
+                                    className={`cursor-pointer rounded-lg px-6 py-2.5 text-lg font-medium transition-colors duration-300 ${index === activeStep
                                             ? "bg-[#716f49] text-white"
                                             : "border border-[#dddbd8] bg-[#F3F2E8] text-[#716f49] hover:border-[#716f49]"
-                                    }`}
+                                        }`}
                                 >
                                     {String(index + 1).padStart(2, "0")}
                                 </motion.button>
@@ -200,7 +199,14 @@ export default function Introduction() {
                                 <div className="overflow-hidden rounded-lg bg-[#F3F2E8] p-3 shadow-[0_0px_8px_rgba(31,50,28,0.12)] ring-1 ring-[#dddbd8]">
                                     {/* gradient "image" */}
                                     <div className={`relative h-56 overflow-hidden rounded-lg md:h-72 ${GRADIENTS[i]}`}>
-                                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,0.25),transparent_55%)]" />
+                                        <div
+                                            aria-hidden
+                                            className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                                            style={{
+                                                backgroundImage: "radial-gradient(#fff 2px, transparent 2px)",
+                                                backgroundSize: "18px 18px",
+                                            }}
+                                        />
                                         <Icon
                                             className="absolute -right-6 -top-6 size-48 text-white/10"
                                             strokeWidth={1}
