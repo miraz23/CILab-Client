@@ -13,7 +13,7 @@ export interface ResearchUpload {
     original_filename: string;
     mime_type: string;
     file_size: string | number;
-    cloudinary_url: string;
+    file_url: string;
     status: string;
     created_at: string;
     author_name?: string;
@@ -58,7 +58,7 @@ function toPaper(upload: ResearchUpload): Paper {
         access: "open",
         abstract: text(m.paper_abstract) || undefined,
         htmlUrl: text(m.paper_url) || undefined,
-        pdfUrl: `${API_BASE_URL}${upload.cloudinary_url}`,
+        pdfUrl: `${API_BASE_URL}${upload.file_url}`,
         fileName: upload.original_filename,
         publishedAt: upload.created_at,
         fileSizeMb: sizeMb(upload),
@@ -81,7 +81,7 @@ function toPresentation(upload: ResearchUpload): Presentation {
         tags,
         topic: category || tags.join(", "),
         description: text(m.presentation_description) || undefined,
-        slidesUrl: `${API_BASE_URL}${upload.cloudinary_url}`,
+        slidesUrl: `${API_BASE_URL}${upload.file_url}`,
         videoUrl: text(m.paper_url) || undefined,
         fileName: upload.original_filename,
         publishedAt: upload.created_at,

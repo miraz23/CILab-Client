@@ -107,6 +107,21 @@ export async function uploadReceivedPaper(requestId: string, file: File) {
     };
 }
 
+export async function fetchRequestPaper(requestId: string): Promise<Blob> {
+    if (!SERVER_URL) throw new Error("NEXT_PUBLIC_SERVER_URL is not configured.");
+
+    const token = localStorage.getItem("token");
+    const response = await fetch(`${SERVER_URL}/api/access-requests/${requestId}/paper`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        credentials: "include",
+    });
+    if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.message || "Unable to download the requested paper.");
+    }
+    return response.blob();
+}
+
 export async function fetchSentRequests(): Promise<SentRequest[]> {
     if (!SERVER_URL) throw new Error("NEXT_PUBLIC_SERVER_URL is not configured.");
 

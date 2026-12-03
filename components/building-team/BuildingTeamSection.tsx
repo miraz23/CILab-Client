@@ -6,6 +6,7 @@ import { Check, Code, Server } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 type TeamMember = {
     name: string;
@@ -24,7 +25,7 @@ const TEAM: TeamMember[] = [
         role: "Frontend Developer",
         summary: "Shaped everything users see and touch, and wired it to the backend.",
         icon: Code,
-        image: "https://res.cloudinary.com/dgt4ygjhp/image/upload/v1794560592/pp_sq_c1m04e.png",
+        image: `${SERVER_URL}/api/media/building-team/ameer-hamzah-daiyan`,
         tint: { from: "#716f49", to: "#1f321c" },
         contributions: [
             "Designed the platform's UI/UX and visual identity",
@@ -38,7 +39,7 @@ const TEAM: TeamMember[] = [
         role: "Backend Developer",
         summary: "Built the server that powers Computational Intelligence Lab, from data to access control.",
         icon: Server,
-        image: "https://res.cloudinary.com/dgt4ygjhp/image/upload/v1794560877/1735528590619_fyxsmj.jpg",
+        image: `${SERVER_URL}/api/media/building-team/mohiul-islam-miraz`,
         tint: { from: "#8FA382", to: "#1f321c" },
         contributions: [
             "Designed and developed the entire backend of the platform",

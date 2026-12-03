@@ -10,6 +10,7 @@ import { useDashboardLoading } from "@/lib/hooks/use-dashboard-loading";
 import { cn } from "@/lib/utils";
 import {
     fetchSentRequests,
+    fetchRequestPaper,
     updateAccessRequest,
     updateSentAccessRequest,
     type SentRequest,
@@ -181,6 +182,21 @@ export default function SentRequests() {
         }
     };
 
+    const downloadPaper = async (request: SentRequest) => {
+        try {
+            const fileUrl = URL.createObjectURL(await fetchRequestPaper(request.id));
+            const link = document.createElement("a");
+            link.href = fileUrl;
+            link.download = request.paper?.originalFilename || "paper.pdf";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(fileUrl), 60_000);
+        } catch (error) {
+            setErrorMessage(error instanceof Error ? error.message : "Unable to download the requested paper.");
+        }
+    };
+
     return (
         <div className="w-full space-y-7 pb-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -312,7 +328,7 @@ export default function SentRequests() {
                                                 <ExternalLink className="mr-1.5 h-3.5 w-3.5" /> Open link
                                             </Button>
                                             {request.paper && (
-                                                <Button variant="outline" size="sm" onClick={() => window.open(request.paper?.url, "_blank", "noopener,noreferrer")}>
+                                                <Button variant="outline" size="sm" onClick={() => downloadPaper(request)}>
                                                     <Download className="mr-1.5 h-3.5 w-3.5" /> Download paper
                                                 </Button>
                                             )}

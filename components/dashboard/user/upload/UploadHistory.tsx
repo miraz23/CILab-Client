@@ -34,7 +34,7 @@ interface UploadItem {
   metadata: Record<string, string | string[] | boolean>;
   original_filename: string;
   mime_type: string;
-  cloudinary_url: string;
+  file_url: string;
   status: UploadStatus;
   review_note?: string;
   /** The API returns this as a numeric string. */
@@ -196,7 +196,7 @@ export default function UploadHistory() {
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}${upload.cloudinary_url}`,
+        `${process.env.NEXT_PUBLIC_SERVER_URL}${upload.file_url}`,
         { headers: authHeaders() }
       );
       if (!response.ok) throw new Error("Unable to retrieve the uploaded file.");
