@@ -1,117 +1,61 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Check, Copy, ExternalLink, Link2, Loader2, Share2 } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Loader2 } from "lucide-react";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import {
     ShareApiError,
     contributorPath,
     createShareToken,
-    getShareToken,
-    revokeShareToken,
 } from "@/lib/api/contributors";
 
-/** "Share" button: generates a public link to the user's contributions page. */
+/** Copies the public profile link and opens the profile page. */
 export default function ShareProfile() {
-    const [token, setToken] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        let active = true;
-        getShareToken()
-            .then((existing) => active && setToken(existing))
-            .catch(() => {
-                // Not fatal: the button still works and will create/return the link on click.
-            });
-        return () => {
-            active = false;
-        };
-    }, []);
-
-    const url = token ? `${window.location.origin}${contributorPath(token)}` : "";
-
-    const copy = async (value: string) => {
-        try {
-            await navigator.clipboard.writeText(value);
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 1800);
-            toast.success("Link copied to clipboard.");
-        } catch {
-            toast.info("Copy the link from the box below.");
-        }
-    };
 
     const handleShare = async () => {
         setBusy(true);
+        let profileWindow: Window | null = null;
+
         try {
-            const created = await createShareToken();
-            setToken(created);
-            if (created) await copy(`${window.location.origin}${contributorPath(created)}`);
+            profileWindow = window.open("", "_blank");
+            if (profileWindow) profileWindow.opener = null;
+
+            const token = await createShareToken();
+            if (!token) throw new ShareApiError("Could not create the share link.");
+
+            const url = new URL(contributorPath(token), window.location.origin).toString();
+            if (profileWindow) {
+                profileWindow.location.replace(url);
+            } else {
+                toast.info("Your browser blocked a new tab; opening the profile in this tab.");
+                window.location.assign(url);
+            }
         } catch (error) {
-            toast.error(error instanceof ShareApiError ? error.message : "Could not create the link.");
+            profileWindow?.close();
+            toast.error(error instanceof ShareApiError ? error.message : "Could not open the profile link.");
         } finally {
             setBusy(false);
         }
     };
 
     return (
-        <div className="mt-4 w-full max-w-xl">
-            <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={handleShare}
-                disabled={busy}
-                className="rounded-lg border-[#716F49] text-[#716F49] hover:bg-[#716F49]/10"
-            >
-                {busy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Share2 className="mr-1.5 h-3.5 w-3.5" />}
-                {token ? "Copy link" : "Share"}
-            </Button>
-
-            {token && (
-                <div className="mt-3 rounded-lg border border-[#D8D5C9] bg-white/70 p-3">
-                    <p className="text-xs text-[#777568]">
-                        Anyone with this link can see your name, role, institution, Scholar ID, email, and your
-                        approved papers and presentations.
-                    </p>
-                    <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                        <div className="relative min-w-0 flex-1">
-                            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#969386]" />
-                            <input
-                                readOnly
-                                value={url}
-                                aria-label="Public share link"
-                                onFocus={(event) => event.currentTarget.select()}
-                                className="h-9 w-full rounded-lg border border-[#D7D4C9] bg-[#FBFAF7] pl-9 pr-3 text-xs text-[#2D2D27] outline-none focus-visible:border-[#716F49]"
-                            />
-                        </div>
-                        <div className="flex gap-2">
-                            <Button
-                                type="button"
-                                size="sm"
-                                onClick={() => copy(url)}
-                                className="flex-1 rounded-lg bg-[#716F49] text-white hover:bg-[#625F3F] sm:flex-none"
-                            >
-                                {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
-                                {copied ? "Copied" : "Copy"}
-                            </Button>
-                            <Button
-                                type="button"
-                                size="sm"
-                                variant="outline"
-                                render={<a href={url} target="_blank" rel="noopener noreferrer" />}
-                                nativeButton={false}
-                                className="flex-1 rounded-lg sm:flex-none"
-                            >
-                                <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                                Open
-                            </Button>
-                        </div>
-                    </div>
-                </div>
+        <Button
+            type="button"
+            size="icon-sm"
+            variant="ghost"
+            onClick={handleShare}
+            disabled={busy}
+            aria-label="Open public profile"
+            title="Open public profile"
+            className="shrink-0 text-[#716F49] hover:bg-[#716F49]/10 hover:text-[#625F3F]"
+        >
+            {busy ? (
+                <Loader2 className="size-4 animate-spin" />
+            ) : (
+                <ExternalLink className="size-4" />
             )}
-        </div>
+        </Button>
     );
 }

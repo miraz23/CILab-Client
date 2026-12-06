@@ -261,9 +261,12 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
                         <AvatarEditor initials={initials} avatarUrl={avatarUrl} onChange={setAvatarUrl} />
 
                         <div className="min-w-0">
-                            <p className="truncate text-lg font-semibold text-[#25251F]">
-                                {formData.name?.trim() || "Your profile"}
-                            </p>
+                            <div className="flex min-w-0 items-center gap-1">
+                                <p className="min-w-0 truncate text-lg font-semibold text-[#25251F]">
+                                    {formData.name?.trim() || "Your profile"}
+                                </p>
+                                <ShareProfile />
+                            </div>
                             <p className="mt-0.5 truncate text-sm text-[#777568]">
                                 {[formData.role, formData.institution].filter(Boolean).join(" · ") ||
                                     "Add your role and institution below"}
@@ -285,7 +288,6 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
                                     </Button>
                                 )}
                             </div>
-                            <ShareProfile />
                         </div>
                     </CardContent>
                 </Card>

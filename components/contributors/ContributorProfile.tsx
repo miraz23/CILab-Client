@@ -12,6 +12,7 @@ import {
 import type { ContributorData } from "@/lib/api/contributors";
 import { ease } from "@/components/research/research-shared";
 import { scholarUrl } from "@/lib/scholar";
+import { resolveMediaUrl } from "@/lib/media";
 import ContributionLists from "./ContributionLists";
 import PublisherBarChart from "./PublisherBarChart";
 import TopicPieChart from "./TopicPieChart";
@@ -65,6 +66,7 @@ export default function ContributorProfile({ data }: { data: ContributorData }) 
     const { profile, papers, presentations } = data;
     const [tab, setTab] = useState<"papers" | "presentations">("papers");
     const topics = useMemo(() => buildTopicStats(data), [data]);
+    const avatarUrl = resolveMediaUrl(profile.avatarUrl);
 
     const stats = [
         { label: "Papers", value: papers.length },
@@ -98,10 +100,10 @@ export default function ContributorProfile({ data }: { data: ContributorData }) 
                             <div
                                 className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border-4 border-[#F3F2E8] bg-[#716f49] text-2xl font-semibold tracking-wide text-white sm:size-40 sm:text-3xl"
                             >
-                                {profile.avatarUrl ? (
+                                {avatarUrl ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
-                                        src={profile.avatarUrl}
+                                        src={avatarUrl}
                                         alt={`${profile.name} profile photo`}
                                         className="h-full w-full object-cover"
                                     />

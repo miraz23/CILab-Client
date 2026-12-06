@@ -11,6 +11,7 @@ import {
     uploadAvatar,
 } from "@/lib/api/users/profile";
 import { updateStoredUser } from "@/lib/auth/session";
+import { resolveMediaUrl } from "@/lib/media";
 
 /** Profile photo with upload / replace / remove. The server crops it to a square. */
 export default function AvatarEditor({
@@ -34,7 +35,7 @@ export default function AvatarEditor({
         [preview]
     );
 
-    const shown = preview ?? avatarUrl ?? null;
+    const shown = preview ?? resolveMediaUrl(avatarUrl);
 
     const handleFile = async (file: File | undefined) => {
         if (inputRef.current) inputRef.current.value = "";
