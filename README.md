@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Computational Intelligence Lab Client
 
-## Getting Started
+The client is the web application for the Computational Intelligence Lab. It is built with Next.js App Router, React, and Tailwind CSS, and connects to the CILab API server.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Public lab pages for research, news, schedules, and lab information
+- Registration, login, and password reset flows
+- User profiles, research uploads, and collaboration features
+- Dashboard pages for member and administrative workflows
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Requirements
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js
+- npm
+- A running CILab server
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Getting started
 
-## Learn More
+1. Install dependencies:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Create `.env.local` in the project root and set the API server URL:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```env
+   NEXT_PUBLIC_SERVER_URL=http://localhost:8000
+   ```
 
-## Deploy on Vercel
+   Set this to the deployed server URL when using a non-local environment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Start the development server:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
+- `app/` — App Router pages and global styles
+- `components/` — Shared layout, page sections, and UI components
+- `lib/api/` — API clients used to communicate with the server
+- `lib/types/` — Shared client-side TypeScript types
+- `public/` — Static assets
+
+The client expects the API server to be available at `NEXT_PUBLIC_SERVER_URL`. See the [server README](../CILab-Server/README.md) for backend setup.
