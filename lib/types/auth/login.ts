@@ -24,7 +24,7 @@ export interface LoginApiResponse {
         id: string;
         name: string;
         email: string;
-        scholarId: string;
+        scholarId: string | null;
         institution: string;
         role: string;
         appRole: "USER" | "ADMIN";

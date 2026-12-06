@@ -124,7 +124,7 @@ function MemberCard({ member, index }: { member: Member; index: number }) {
                                     <ExternalLink className="size-3 shrink-0" aria-hidden />
                                 </a>
                             ) : (
-                                <span className="truncate">{member.scholarId}</span>
+                                <span className="truncate">{member.scholarId ?? "Not provided"}</span>
                             )}
                         </span>
                     </div>

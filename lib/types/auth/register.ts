@@ -48,7 +48,7 @@ export interface RegisterApiPayload {
     name: string;
     email: string;
     password: string;
-    scholarId: string;
+    scholarId?: string;
     institution: string;
     role: string;
 }

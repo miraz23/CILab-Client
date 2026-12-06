@@ -4,7 +4,7 @@ export interface Member {
     id: string;
     name: string;
     email: string;
-    scholarId: string;
+    scholarId: string | null;
     institution: string;
     academicRole: string;
     joinedAt: string;

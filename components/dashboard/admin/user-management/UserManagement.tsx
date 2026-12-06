@@ -153,7 +153,7 @@ export default function UserManagement() {
             if (!query) return true;
 
             return [user.name, user.email, user.institution, user.scholarId].some(
-                (value) => value.toLowerCase().includes(query)
+                (value) => value?.toLowerCase().includes(query) ?? false
             );
         });
 
@@ -419,7 +419,7 @@ export default function UserManagement() {
                                                     </h4>
 
                                                     <p className="mt-1 wrap-break-word text-sm text-[#777568]">
-                                                        {user.email} · {user.scholarId}
+                                                        {user.email} · {user.scholarId ?? "No Scholar ID"}
                                                     </p>
 
                                                     <p className="mt-1 wrap-break-word text-sm text-[#777568]">

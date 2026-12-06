@@ -115,7 +115,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
     const [formData, setFormData] = useState<UpdateProfilePayload>(() => ({
         name: initialData.name,
         email: initialData.email,
-        scholarId: initialData.scholarId,
+        scholarId: initialData.scholarId ?? "",
         institution: initialData.institution,
         role: initialData.role,
     }));
@@ -183,7 +183,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
         setFormData({
             name: initialData.name,
             email: initialData.email,
-            scholarId: initialData.scholarId,
+            scholarId: initialData.scholarId ?? "",
             institution: initialData.institution,
             role: initialData.role,
         });

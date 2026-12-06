@@ -77,7 +77,7 @@ export default function ContributorProfile({ data }: { data: ContributorData }) 
     const details = [
         { icon: GraduationCap, label: "Role", value: profile.role, href: undefined as string | undefined },
         { icon: Building2, label: "Institution", value: profile.institution, href: undefined },
-        { icon: IdCard, label: "Scholar ID", value: profile.scholarId, href: scholarUrl(profile.scholarId) },
+        { icon: IdCard, label: "Scholar ID", value: profile.scholarId ?? "Not Provided", href: scholarUrl(profile.scholarId) },
         { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     ].filter((d) => d.value);
 

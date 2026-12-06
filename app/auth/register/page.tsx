@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { RegisterApiError, submitRegisterApplication } from "@/lib/api/auth/register";
-import { ACADEMIC_ROLES, type RegisterFormData, type RegisterFormErrors, type RegisterTextField } from "@/lib/types/auth/register";
+import { type RegisterFormData, type RegisterFormErrors, type RegisterTextField } from "@/lib/types/auth/register";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthShell, { authButtonClass, authInputClass, authLabelClass } from "@/components/shared/AuthShell";
@@ -39,7 +39,11 @@ function validate(data: RegisterFormData): RegisterFormErrors {
         errors.password = "Password must be at least 8 characters.";
     }
 
-    if (!data.scholarId.trim()) errors.scholarId = "Scholar ID is required.";
+    const scholarId = data.scholarId.trim();
+    if (scholarId && /(?:https?:\/\/|www\.)|[/:?#]|\b[\w-]+\.[a-z]{2,}\b/i.test(scholarId)) {
+        errors.scholarId = "Enter your Scholar ID, not a link.";
+    }
+
     if (!data.institution.trim()) errors.institution = "Institution / organization is required.";
     if (!data.role.trim()) errors.role = "Current role is required.";
 
@@ -76,7 +80,7 @@ export default function RegisterForm() {
                     name: formData.name,
                     email: formData.email,
                     password: formData.password,
-                    scholarId: formData.scholarId,
+                    scholarId: formData.scholarId.trim() || undefined,
                     institution: formData.institution,
                     role: formData.role.trim(),
                 });
@@ -164,7 +168,8 @@ export default function RegisterForm() {
 
                 <div>
                     <Label htmlFor="scholarId" className={authLabelClass}>
-                        Scholar ID
+                      Scholar ID{" "}
+                      <span className="text-muted-foreground font-normal">(Optional)</span>
                     </Label>
                     <Input
                         id="scholarId"
@@ -183,7 +188,7 @@ export default function RegisterForm() {
                     </Label>
                     <Input
                         id="institution"
-                        placeholder="International Islamic University Chittagong"
+                        placeholder="e.g. International Islamic University Chittagong"
                         value={formData.institution}
                         onChange={handleTextChange("institution")}
                         className={`mt-1.5 ${authInputClass}`}

@@ -93,7 +93,7 @@ export default function UploadPresentationForm() {
       return;
     }
 
-    const requiredFields = [event, category, presenterNames, presenterEmails, date, tags, publicationLink, description];
+    const requiredFields = [event, category, presenterNames, presenterEmails, date, tags, description];
 
     if (requiredFields.some((value) => !value.trim())) {
       toast.error("Please fill in all required fields.");
@@ -364,19 +364,17 @@ export default function UploadPresentationForm() {
               </div>
             </div>
 
-            {/* Publication Link */}
+            {/* Associated Publication Link */}
             <div className="space-y-2">
               <Label
                 htmlFor="publicationLink"
                 className="text-xs font-semibold text-[#565D54]"
               >
-                Publication Link
-                <span className="ml-1 text-[#B85C55]">*</span>
+                Associated Publication Link
               </Label>
 
               <Input
                 id="publicationLink"
-                required
                 type="url"
                 value={publicationLink}
                 onChange={(e) =>

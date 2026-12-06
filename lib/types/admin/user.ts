@@ -13,7 +13,7 @@ export interface ManagedUser {
     id: string;
     name: string;
     email: string;
-    scholarId: string;
+    scholarId: string | null;
     institution: string;
     academicRole: AcademicRole;
     appRole: AppRole;
@@ -49,7 +49,7 @@ export interface MemberRequestUser {
     id: string;
     name: string;
     email: string;
-    scholarId: string;
+    scholarId: string | null;
     institution: string;
     academicRole: AcademicRole;
     appRole: AppRole;

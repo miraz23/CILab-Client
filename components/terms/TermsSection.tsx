@@ -55,7 +55,7 @@ const SECTIONS: TermsBlock[] = [
         intro:
             "An account unlocks the contributor dashboard - uploads, your profile and paper access requests.",
         points: [
-            "Register with accurate details: your name, email, institution, academic role and Google Scholar ID. Keep them current.",
+            "Register with accurate details: your name, email, institution, academic role and Google Scholar ID. Keep your details current.",
             "You are responsible for your password and for everything done through your account. Tell us promptly if you suspect misuse.",
             "One person, one account. Do not impersonate another researcher or claim an affiliation you do not hold.",
             "Lab admins may verify, suspend or remove accounts that give false information or break these terms.",

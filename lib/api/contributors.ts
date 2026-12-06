@@ -6,7 +6,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 export interface ContributorProfile {
     name: string;
     email: string;
-    scholarId: string;
+    scholarId: string | null;
     institution: string;
     role: string;
     avatarUrl?: string | null;

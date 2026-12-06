@@ -8,7 +8,7 @@ export interface UserProfile {
     id: string;
     name: string;
     email: string;
-    scholarId: string;
+    scholarId: string | null;
     institution: string;
     role: AcademicRole;
     appRole: AppRole;
